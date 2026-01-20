@@ -21,6 +21,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.post("/calculate", response_model=CalculationResponse)
 @app.post("/api/calculate", response_model=CalculationResponse)
 def calculate(req: CalculationRequest):
     # 1. & 3. Population Model (2-Comp)
@@ -89,5 +90,6 @@ def calculate(req: CalculationRequest):
     )
 
 @app.get("/health")
+@app.get("/api/health")
 def health_check():
     return {"status": "ok"}
